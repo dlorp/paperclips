@@ -57,7 +57,7 @@ Wins, meaning something that exceeded expectations, saved real time, or turned
 out to be more capable than its docs claimed:
 
     paperclip add "<what it did and the concrete value it delivered>" \
-      --tag <area> --impact <trivial|solid|huge> --where <component>
+      --tag <area> --impact <nice|solid|huge> --where <component>
 
 `--where` names the component the record is about, in the same shape as the
 path you would point a reviewer at: `parser/env`, `writer/atomic`,
@@ -68,8 +68,8 @@ only join at tag level, which is the weakest signal in the system.
 
 File it and keep working. Do not stop the task to write a record. "Worked
 correctly" is not a win; name what it did for you. Severity: minor for an
-annoyance, major for a time sink, blocker for a hard wall. Impact: trivial for
-a nice surprise, solid for real time saved, huge for a change of approach.
+annoyance, major for a time sink, blocker for a hard wall. Impact: nice for
+a pleasant surprise, solid for real time saved, huge for a change of approach.
 
 End of session: if you changed code or hit friction, leave at least one cut or
 clip in the log. If nothing is worth recording, say "nothing to reflect" out
@@ -279,7 +279,7 @@ See [contrib/README.md](contrib/README.md).
 
 A digest tells you which cuts keep coming back, and the repetition is the useful part. A failure class that recurs across agents is a class worth catching while it happens rather than filing after the work is already wrong. [ysk-watch](https://github.com/dlorp/ysk-watch) is the other end of that loop: it watches a live run for the shapes this log surfaces often enough to name (a suite reported green with no passing run behind it, a test weakened to get there, an empty result treated as success), and its thresholds were mined from a production friction log like this one rather than guessed.
 
-Used together, paperclips records what agents survive and ysk-watch turns the recurring part of that record into a live tripwire. Read `papercuts route --digest`, find the cluster, name the failure, add the check.
+Used together, paperclips records what agents survive and ysk-watch turns the recurring part of that record into a live tripwire. Run `contrib/papercuts-route.py --digest`, find the cluster, name the failure, add the check.
 
 ## Review output format
 
