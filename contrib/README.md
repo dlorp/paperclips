@@ -31,21 +31,22 @@ A real run against a production log, identifiers redacted for publication:
 $ ./papercuts-digest.sh --days 7 --highlight timeout
 Papercut routing digest: last 7d: 420 unresolved cut(s), 148 cluster(s), 20 highlighted.
 Highlighted findings:
-  pc_c4a53209471c a full-index rebuild is one 420s run with no batch or incremental mode
-  pc_33b84c6d0603 GNU timeout not installed on the macOS host; scripts using `timeout N cmd` fail with command not found
-  pc_abb99fc4b861 GNU timeout is not on this Mac by default (macOS ships no coreutils); a 'timeout ... python3 ...' wrapper exits 127
+  pc_786fd5636c57 a full-index rebuild is one 420s run with no batch or incremental mode
+  pc_7d9300b11958 GNU timeout not installed on the macOS host; scripts using `timeout N cmd` fail with command not found
+  pc_58a40619eab8 GNU timeout is not on this Mac by default (macOS ships no coreutils); a 'timeout ... python3 ...' wrapper exits 127
 Recurring clusters (>=3, candidates for a script/lint/guard fix):
-   35x [tag redacted]: e.g. pc_55d024be7c5c
-   30x [tag redacted]: e.g. pc_66d065201f36
-   27x [tag redacted]: e.g. pc_20260726133448
-   21x [tag redacted]: e.g. pc_3e66d1cbd7d1
-   15x [tag redacted]: e.g. pc_d1a60a41ed43
+   35x [tag redacted]: e.g. pc_cefabe30fbbe
+   30x [tag redacted]: e.g. pc_98032f688eb6
+   27x [tag redacted]: e.g. pc_4b9f1be6d32f
+   21x [tag redacted]: e.g. pc_a5c201414d37
+   15x [tag redacted]: e.g. pc_8837918967fd
 Resolve with: papercuts resolve <id> --resolution ... --resolved-by ... --verification-method ... --verification-result ...
 report: .papercuts-digests/digest-20261018.md
 ```
 
-The counts, ids, and cut texts are unchanged from the run. Tag labels are
-redacted because they name the author's own internal surfaces, not paperclips.
+The counts are unchanged from the run. Ids are replaced, cut texts are
+paraphrased, and tag labels are redacted, because they name the author's own
+internal surfaces, not paperclips.
 
 ## Rule-driven resolution
 
@@ -90,9 +91,9 @@ a scratch directory first:
 $ ./papercuts-route.py --resolve rules.json --store /tmp/dogfood/.papercuts.jsonl \
     --resolutions /tmp/dogfood/.feedback-resolutions.jsonl --papercuts-bin ./target/debug/papercuts
 [timeout runner] 5 unresolved cut(s) match
-    e.g. pc_3a5b82551f0e 'timeout' command not found on macOS (BSD); must run bare with a fallback
-    e.g. pc_33b84c6d0603 GNU timeout not installed on macOS host; scripts using `timeout N cmd` fail with command not found
-    e.g. pc_abb99fc4b861 GNU timeout is not on this Mac by default (macOS ships no coreutils); a wrapper exits 127
+    e.g. pc_d827544d8721 'timeout' command not found on macOS (BSD); must run bare with a fallback
+    e.g. pc_7d9300b11958 GNU timeout not installed on macOS host; scripts using `timeout N cmd` fail with command not found
+    e.g. pc_58a40619eab8 GNU timeout is not on this Mac by default (macOS ships no coreutils); a wrapper exits 127
 dry run: 0 cut(s)
 
 $ ./papercuts-route.py --resolve rules.json --apply --store /tmp/dogfood/.papercuts.jsonl \
